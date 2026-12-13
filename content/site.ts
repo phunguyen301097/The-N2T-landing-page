@@ -30,8 +30,8 @@ export const site = {
     sub: "Đặc sản đồ khô ba miền trong những hộp quà kể chuyện văn hoá Việt, từ cổ tích đến hôm nay.",
     ctaPrimary: "Đặt quà Tết",
     ctaSecondary: "Xem bộ sưu tập",
-    image: "/images/hero-box.jpg",
-    imageAlt: "Hộp quà Tết The N2T mở nắp với mứt, hạt và bánh chưng",
+    image: "/images/cophong/nen-dau-trang.webp",
+    imageAlt: "Núi non, mây sóng và lụa đỏ dưới vầng trăng vàng, dê trắng thần thú năm Đinh Mùi 2027",
   },
   marquee:
     "Tinh hoa truyền thống · Kết nối hôm nay · Đặc sản Bắc · Trung · Nam · Đồ khô tuyển chọn · Hộp quà kể chuyện văn hoá Việt ·",

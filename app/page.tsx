@@ -1,7 +1,24 @@
 import Image from "next/image";
 import { Petals } from "@/components/Petals";
 import { OrderForm } from "@/components/OrderForm";
+import { Intro } from "@/components/Intro";
 import { site, siteUrl } from "@/content/site";
+
+const MEDAL_SMALL = "/images/cophong/huy-hieu-de-nho.webp";
+
+function Kicker({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="kicker">
+      <img src={MEDAL_SMALL} alt="" aria-hidden="true" width={26} height={26} />
+      {children}
+    </span>
+  );
+}
+
+const GLINTS: [number, number, number, number][] = [
+  [62, 52, 6, 0], [66, 40, 7, -2], [70, 58, 5.5, -1], [78, 50, 6.5, -3], [84, 56, 7, -4.5],
+  [90, 42, 6, -1.5], [64, 22, 8, -5], [82, 20, 7.5, -2.5], [75, 46, 6, -3.5], [88, 60, 5, -0.5],
+];
 
 function JsonLd() {
   const data = {
@@ -25,10 +42,10 @@ function JsonLd() {
 
 function Story() {
   return (
-    <section id="bo-qua" className="section">
+    <section id="bo-qua" className="section paper">
       <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 40 }}>
         <div className="stack">
-          <span className="kicker">{site.story.kicker}</span>
+          <Kicker>{site.story.kicker}</Kicker>
           <h2>{site.story.title}</h2>
           <p className="lead">{site.story.intro}</p>
         </div>
@@ -64,13 +81,14 @@ function Banner() {
 
 function Packaging() {
   return (
-    <section id="bao-bi" className="section packaging">
+    <section id="bao-bi" className="section packaging paper">
+      <img className="watermark" src="/images/cophong/huy-hieu-de.webp" alt="" aria-hidden="true" width={560} height={560} />
       <div className="wrap">
         <div className="media zoom">
           <Image src={site.packaging.image} alt={site.packaging.alt} width={1005} height={567} sizes="(max-width: 900px) 100vw, 600px" />
         </div>
         <div className="text">
-          <span className="kicker">{site.packaging.kicker}</span>
+          <Kicker>{site.packaging.kicker}</Kicker>
           <h2>{site.packaging.title}</h2>
           <p className="lead">{site.packaging.intro}</p>
           <ul className="bows">
@@ -92,7 +110,7 @@ function Products() {
     <section id="san-pham" className="section">
       <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 36 }}>
         <div className="stack">
-          <span className="kicker">{site.products.kicker}</span>
+          <Kicker>{site.products.kicker}</Kicker>
           <h2>{site.products.title}</h2>
           <p className="lead">{site.products.intro}</p>
         </div>
@@ -102,7 +120,7 @@ function Products() {
               <div className="slot">Ảnh sản phẩm</div>
               <div className="card-body">
                 <span className="region" style={{ color: p.regionColor, background: p.regionBg }}>{p.region}</span>
-                <h3 style={{ fontFamily: "var(--font-body)", fontSize: 18 }}>{p.name}</h3>
+                <h3 style={{ fontSize: 18, fontWeight: 600 }}>{p.name}</h3>
                 <span className="meta">{p.spec} · {p.price}</span>
               </div>
             </article>
@@ -119,11 +137,15 @@ export default function Home() {
   return (
     <>
       <JsonLd />
+      <Intro brand={site.brand} />
       <header className="header">
         <div className="wrap">
           <a href="#top" className="logo">
-            <b>{site.brand}</b>
-            <span>{site.tagline}</span>
+            <img src={MEDAL_SMALL} alt="" aria-hidden="true" width={42} height={42} />
+            <span>
+              <b>{site.brand}</b>
+              <span>{site.tagline}</span>
+            </span>
           </a>
           <nav className="nav" aria-label="Menu chính">
             <a href="#bo-qua">Bộ quà Tết</a>
@@ -137,20 +159,27 @@ export default function Home() {
 
       <main id="top">
         <section className="hero">
+          <div className="hero-stage" aria-hidden="true">
+            <Image src={site.hero.image} alt="" fill priority sizes="(max-width: 700px) 200vw, 100vw" />
+            <div className="sunglow moon-glow" />
+            {GLINTS.map(([l, t, d, dl], i) => (
+              <span key={i} className="glint" style={{ left: `${l}%`, top: `${t}%`, animationDuration: `${d}s`, animationDelay: `${dl}s` }} />
+            ))}
+            <div className="goat">
+              <div className="sunglow" />
+              <img src="/images/cophong/de-than-thu.webp" alt="" width={560} height={624} />
+            </div>
+          </div>
+          <div className="hero-shade" aria-hidden="true" />
           <Petals />
-          <div className="wrap">
+          <div className="wrap hero-inner">
             <div className="hero-text rise">
               <span className="hero-eyebrow">{site.hero.eyebrow}</span>
               <h1>{site.hero.title}</h1>
               <p className="hero-sub">{site.hero.sub}</p>
               <div className="hero-actions">
-                <a href="#bo-qua" className="btn btn-gold">{site.hero.ctaSecondary}</a>
+                <a href="#bo-qua" className="btn btn-gold gate-btn">{site.hero.ctaSecondary}</a>
                 <a href="#dat-qua" className="btn btn-ghost">{site.hero.ctaPrimary}</a>
-              </div>
-            </div>
-            <div className="hero-media">
-              <div className="hero-frame float">
-                <Image src={site.hero.image} alt={site.hero.imageAlt} width={890} height={465} priority sizes="(max-width: 900px) 100vw, 560px" />
               </div>
             </div>
           </div>
@@ -169,6 +198,7 @@ export default function Home() {
         })}
 
         <section id="dat-qua" className="section contact">
+          <img className="watermark" src="/images/cophong/huy-hieu-de.webp" alt="" aria-hidden="true" width={640} height={640} />
           <div className="wrap">
             <div className="info">
               <h2>{site.contact.title}</h2>
