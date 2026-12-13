@@ -79,4 +79,8 @@ export const site = {
   blocks: ["story", "banner", "packaging", "products"] as const,
 };
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+// Thứ tự ưu tiên: địa chỉ đặt tay, rồi tên miền production mà Vercel tự cấp, cuối cùng là máy local.
+const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? (vercelProd ? `https://${vercelProd}` : "http://localhost:3000")
+).replace(/\/$/, "");
